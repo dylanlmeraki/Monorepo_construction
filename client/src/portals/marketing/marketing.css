@@ -9,20 +9,47 @@
   --pe-cyan-teal: #0CB7D6;
   --pe-teal: #13C5A5;
 
-  /* Warm accents (reserve mostly for CTAs) */
+  /* Warm accents: reserve mainly for CTA moments */
   --pe-orange: #F5751F;
   --pe-orange-bright: #FF9A3D;
   --pe-amber: #FFD08A;
 
   /* Neutral surfaces */
-  --pe-surface: #ffffff;
+  --pe-surface: #FFFFFF;
   --pe-surface-2: #F7FAFC;
+  --pe-surface-3: #F1F5F9;
   --pe-border: rgba(22, 29, 48, 0.10);
-  --pe-text: #0f172a;
+  --pe-border-strong: rgba(22, 29, 48, 0.16);
+  --pe-text: #0F172A;
+  --pe-text-soft: #475569;
+  --pe-text-muted: #64748B;
 
   /* Shadows */
   --pe-shadow-sm: 0 6px 18px rgba(15, 23, 42, 0.08);
   --pe-shadow-md: 0 14px 46px rgba(15, 23, 42, 0.12);
+  --pe-shadow-lg: 0 24px 70px rgba(15, 23, 42, 0.14);
+
+  /* Radius */
+  --pe-radius-sm: 10px;
+  --pe-radius-md: 14px;
+  --pe-radius-lg: 18px;
+  --pe-radius-xl: 24px;
+
+  /* Timing */
+  --pe-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --pe-speed-fast: 160ms;
+  --pe-speed-med: 220ms;
+
+  color: var(--pe-text);
+  background: var(--pe-surface);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.marketing-portal,
+.marketing-portal * {
+  box-sizing: border-box;
 }
 
 /* Helps anchor-scroll land correctly under sticky header */
@@ -30,82 +57,264 @@
   scroll-margin-top: 96px;
 }
 
-.marketing-portal .blueprint-grid {
-  background-image:
-    linear-gradient(rgba(6, 182, 212, 0.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(6, 182, 212, 0.06) 1px, transparent 1px);
-  background-size: 40px 40px;
+/* Media defaults */
+.marketing-portal img,
+.marketing-portal video {
+  display: block;
+  max-width: 100%;
 }
 
-.marketing-portal .gradient-text {
-  background: linear-gradient(135deg, #06B6D4, #F97316);
+/* Focus treatment */
+.marketing-portal :focus-visible {
+  outline: 2px solid var(--pe-cyan);
+  outline-offset: 2px;
+}
+
+/* Selection */
+.marketing-portal ::selection {
+  background: rgba(13, 167, 231, 0.18);
+  color: var(--pe-text);
+}
+
+/* -------------------------------------------------------------------------- */
+/* Calm utility layer                                                          */
+/* -------------------------------------------------------------------------- */
+
+.marketing-portal .blueprint-grid {
+  background-image:
+    linear-gradient(rgba(13, 167, 231, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(13, 167, 231, 0.035) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.marketing-portal .blueprint-grid-fine {
+  background-image:
+    linear-gradient(rgba(13, 167, 231, 0.018) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(13, 167, 231, 0.018) 1px, transparent 1px);
+  background-size: 12px 12px;
+}
+
+.marketing-portal .gradient-text-cool {
+  background: linear-gradient(
+    135deg,
+    var(--pe-blue),
+    var(--pe-cyan),
+    var(--pe-blue-light)
+  );
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
-.marketing-portal .glow-cyan {
-  box-shadow: 0 0 20px rgba(6, 182, 212, 0.3);
+.marketing-portal .hero-foundation {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(22, 29, 48, 0.88) 0%,
+      rgba(22, 29, 48, 0.76) 42%,
+      rgba(22, 29, 48, 0.92) 100%
+    );
 }
 
-.marketing-portal .glow-orange {
-  box-shadow: 0 0 20px rgba(249, 115, 22, 0.3);
+.marketing-portal .section-surface {
+  background: linear-gradient(180deg, var(--pe-surface-2) 0%, var(--pe-surface) 100%);
 }
 
-@keyframes marketing-float {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-20px); }
+.marketing-portal .section-surface-solid {
+  background: var(--pe-surface);
 }
 
-@keyframes marketing-pulse-glow {
-  0%, 100% { box-shadow: 0 0 20px rgba(6, 182, 212, 0.2); }
-  50% { box-shadow: 0 0 40px rgba(6, 182, 212, 0.4); }
+.marketing-portal .section-surface-soft {
+  background: var(--pe-surface-2);
 }
 
-@keyframes marketing-slide-up {
-  from { opacity: 0; transform: translateY(30px); }
-  to { opacity: 1; transform: translateY(0); }
+/* -------------------------------------------------------------------------- */
+/* Card helpers                                                                */
+/* -------------------------------------------------------------------------- */
+
+.marketing-portal .pe-card {
+  background: var(--pe-surface);
+  border: 1px solid var(--pe-border);
+  border-radius: var(--pe-radius-lg);
+  box-shadow: var(--pe-shadow-sm);
+  transition:
+    transform var(--pe-speed-fast) var(--pe-ease),
+    box-shadow var(--pe-speed-fast) var(--pe-ease),
+    border-color var(--pe-speed-fast) var(--pe-ease),
+    background-color var(--pe-speed-fast) var(--pe-ease);
 }
 
-.marketing-portal .animate-float {
-  animation: marketing-float 6s ease-in-out infinite;
+.marketing-portal .pe-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--pe-shadow-md);
+  border-color: var(--pe-border-strong);
 }
 
-.marketing-portal .animate-pulse-glow {
-  animation: marketing-pulse-glow 3s ease-in-out infinite;
+.marketing-portal .pe-card-quiet {
+  background: var(--pe-surface);
+  border: 1px solid var(--pe-border);
+  border-radius: var(--pe-radius-lg);
+  box-shadow: var(--pe-shadow-sm);
 }
 
-.marketing-portal .animate-slide-up {
-  animation: marketing-slide-up 0.6s ease-out forwards;
+.marketing-portal .pe-card-dark {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  border-radius: var(--pe-radius-lg);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.22);
 }
 
-.marketing-portal .hero-gradient {
-  background: linear-gradient(135deg, #0F172A 0%, #1E293B 50%, #0F172A 100%);
+/* -------------------------------------------------------------------------- */
+/* Buttons                                                                     */
+/* -------------------------------------------------------------------------- */
+
+.marketing-portal .pe-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  min-height: 48px;
+  padding: 0.875rem 1.5rem;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  background: var(--pe-orange);
+  color: white;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 8px 24px rgba(245, 117, 31, 0.22);
+  transition:
+    background-color var(--pe-speed-fast) var(--pe-ease),
+    transform var(--pe-speed-fast) var(--pe-ease),
+    box-shadow var(--pe-speed-fast) var(--pe-ease);
 }
 
-.marketing-portal .section-gradient {
-  background: linear-gradient(180deg, #F8FAFC 0%, #FFFFFF 100%);
+.marketing-portal .pe-btn-primary:hover {
+  background: var(--pe-orange-bright);
+  transform: translateY(-1px);
+  box-shadow: 0 12px 30px rgba(245, 117, 31, 0.28);
 }
 
-@keyframes pe-glow-pulse-orange {
-  0%, 100% { box-shadow: 0 8px 32px -8px rgba(234, 88, 12, 0.25), inset 0 0 0 1px rgba(251, 146, 60, 0.08); }
-  50% { box-shadow: 0 8px 40px -4px rgba(249, 115, 22, 0.4), inset 0 0 0 1px rgba(251, 146, 60, 0.15); }
+.marketing-portal .pe-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  min-height: 48px;
+  padding: 0.875rem 1.5rem;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  color: white;
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    background-color var(--pe-speed-fast) var(--pe-ease),
+    border-color var(--pe-speed-fast) var(--pe-ease),
+    transform var(--pe-speed-fast) var(--pe-ease);
 }
 
-@keyframes pe-glow-pulse-cyan {
-  0%, 100% { box-shadow: 0 8px 32px -8px rgba(6, 182, 212, 0.15), inset 0 0 0 1px rgba(34, 211, 238, 0.06); }
-  50% { box-shadow: 0 8px 40px -4px rgba(6, 182, 212, 0.3), inset 0 0 0 1px rgba(34, 211, 238, 0.12); }
+.marketing-portal .pe-btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.10);
+  border-color: rgba(255, 255, 255, 0.22);
+  transform: translateY(-1px);
 }
 
-.pe-glow-orange {
-  animation: pe-glow-pulse-orange 4s ease-in-out infinite;
+/* -------------------------------------------------------------------------- */
+/* Footer shell helpers                                                        */
+/* -------------------------------------------------------------------------- */
+
+.marketing-portal .pe-footer-shell {
+  position: relative;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(22, 29, 48, 0.98) 0%,
+      rgba(22, 29, 48, 1) 100%
+    );
 }
 
-.pe-glow-cyan {
-  animation: pe-glow-pulse-cyan 4s ease-in-out infinite;
+.marketing-portal .pe-footer-shell::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 18% 24%, rgba(13, 167, 231, 0.08), transparent 40%),
+    radial-gradient(circle at 82% 76%, rgba(56, 124, 243, 0.06), transparent 44%);
+  opacity: 0.55;
 }
 
-.pe-glow-orange:hover,
-.pe-glow-cyan:hover {
-  animation: none;
+.marketing-portal .pe-footer-shell::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 72px 72px;
+  opacity: 0.18;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Motion restraint                                                            */
+/* -------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .marketing-portal .pe-fade-up {
+    animation: pe-fade-up 420ms var(--pe-ease) both;
+  }
+}
+
+@keyframes pe-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* Remove old loud helpers                                                     */
+/* -------------------------------------------------------------------------- */
+
+.marketing-portal .glow-cyan,
+.marketing-portal .glow-orange,
+.marketing-portal .animate-float,
+.marketing-portal .animate-pulse-glow,
+.marketing-portal .animate-slide-up,
+.marketing-portal .hero-gradient,
+.marketing-portal .section-gradient,
+.marketing-portal .pe-glow-orange,
+.marketing-portal .pe-glow-cyan {
+  animation: none !important;
+  box-shadow: none !important;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Mobile polish                                                               */
+/* -------------------------------------------------------------------------- */
+
+@media (max-width: 639px) {
+  .marketing-portal section[id] {
+    scroll-margin-top: 84px;
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* Reduced motion                                                              */
+/* -------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .marketing-portal *,
+  .marketing-portal *::before,
+  .marketing-portal *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

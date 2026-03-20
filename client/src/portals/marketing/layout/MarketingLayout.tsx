@@ -76,44 +76,41 @@ export default function MarketingLayout({ children }: MarketingLayoutProps) {
       />
 
       <div
-        className="h-1.5"
+        className="h-[3px]"
         style={{
           background:
-            "linear-gradient(to right, var(--pe-navy), var(--pe-blue) 32%, var(--pe-cyan) 50%, var(--pe-blue-light) 68%, var(--pe-navy))",
+            "linear-gradient(to right, var(--pe-navy), var(--pe-blue) 30%, var(--pe-cyan) 50%, var(--pe-blue-light) 70%, var(--pe-navy))",
         }}
         aria-hidden="true"
       />
 
-      <FooterVisualShell overlayStrength={0.82} showBeams={false}>
-        <div className="max-w-7xl mx-auto px-6 py-16">
-          <div className="grid md:grid-cols-5 gap-12 mb-12">
+      <FooterVisualShell overlayStrength={0.9} showBeams={false}>
+        <div className="max-w-7xl mx-auto px-6 py-14 sm:py-16">
+          <div className="grid gap-12 md:grid-cols-5 mb-12">
             <div className="md:col-span-2">
               <div className="flex items-center gap-4 mb-6">
-                <div className="relative">
-                  <div className="relative p-1.5 rounded-lg bg-[color:var(--pe-blue)]">
-                    <img
-                      src="/images/pe-logo.png"
-                      alt="Pacific Engineering"
-                      className="h-10 w-10 rounded object-contain"
-                    />
-                  </div>
+                <div className="rounded-lg bg-[color:var(--pe-blue)] p-1.5">
+                  <img
+                    src="/images/pe-logo.png"
+                    alt="Pacific Engineering"
+                    className="h-10 w-10 rounded object-contain"
+                  />
                 </div>
 
                 <div>
-                  <div className="font-bold text-lg text-white">Pacific Engineering</div>
-                  <div className="text-xs text-cyan-300 tracking-wide font-medium">
+                  <div className="text-lg font-bold text-white">Pacific Engineering</div>
+                  <div className="text-xs font-medium tracking-wide text-cyan-300">
                     Consulting Engineers & Contractors
                   </div>
                 </div>
               </div>
 
-              <p className="text-sm text-gray-300 leading-relaxed border-l-4 border-cyan-500 pl-4 font-medium mb-5">
-                Pacific Engineering & Construction Inc. provides full-scale civil and structural
-                engineering, construction consulting, and plan implementation in a vertically
-                integrated business model working on projects of all sizes from residential remodels
-                to public utility and infrastructure projects. Through decades of deep in-field
-                knowledge and network fostering and growth - Pacific Engineering & Construction
-                truly has earned its polished and professional reputation.
+              <p className="mb-5 border-l-4 border-cyan-500/70 pl-4 text-sm font-medium leading-relaxed text-gray-300">
+                Pacific Engineering & Construction Inc. provides full-scale civil
+                and structural engineering, construction consulting, and plan
+                implementation in a vertically integrated business model working on
+                projects of all sizes from residential remodels to public utility
+                and infrastructure projects.
               </p>
 
               <div className="flex items-center gap-3">
@@ -121,20 +118,21 @@ export default function MarketingLayout({ children }: MarketingLayoutProps) {
                   href="https://www.linkedin.com/in/a-mark-waldman-814b119"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-9 h-9 rounded-lg bg-white/5 flex items-center justify-center border border-white/10 hover:border-cyan-500/50 hover:bg-white/10 transition-all flex-shrink-0"
+                  className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-white/5 transition-all hover:border-cyan-500/50 hover:bg-white/10"
                   aria-label="LinkedIn"
                   data-testid="link-linkedin-footer"
                 >
-                  <Linkedin className="w-4 h-4 text-gray-400" />
+                  <Linkedin className="h-4 w-4 text-gray-400" />
                 </a>
-                <p className="text-xs text-gray-500 font-medium">
+
+                <p className="text-xs font-medium text-gray-500">
                   Contractor Lic. #: 1351235425
                 </p>
               </div>
             </div>
 
             <div>
-              <h4 className="font-bold text-base uppercase tracking-wider text-cyan-300 mb-5 text-center border-b border-cyan-500/20 pb-3">
+              <h4 className="mb-5 border-b border-cyan-500/20 pb-3 text-center text-base font-bold uppercase tracking-wider text-cyan-300">
                 Services
               </h4>
               <ul className="space-y-2.5 text-center">
@@ -142,7 +140,7 @@ export default function MarketingLayout({ children }: MarketingLayoutProps) {
                   <li key={item.path}>
                     <Link
                       to={item.path}
-                      className="text-sm text-gray-300 hover:text-cyan-300 transition-colors font-medium"
+                      className="text-sm font-medium text-gray-300 transition-colors hover:text-cyan-300"
                     >
                       {item.name}
                     </Link>
@@ -152,7 +150,7 @@ export default function MarketingLayout({ children }: MarketingLayoutProps) {
             </div>
 
             <div>
-              <h4 className="font-bold text-base uppercase tracking-wider text-cyan-300 mb-5 text-center border-b border-cyan-500/20 pb-3">
+              <h4 className="mb-5 border-b border-cyan-500/20 pb-3 text-center text-base font-bold uppercase tracking-wider text-cyan-300">
                 Company
               </h4>
               <ul className="space-y-2.5 text-center">
@@ -160,7 +158,7 @@ export default function MarketingLayout({ children }: MarketingLayoutProps) {
                   <li key={item.path}>
                     <Link
                       to={item.path}
-                      className="text-sm text-gray-300 hover:text-cyan-300 transition-colors font-medium"
+                      className="text-sm font-medium text-gray-300 transition-colors hover:text-cyan-300"
                     >
                       {item.name}
                     </Link>
@@ -169,7 +167,7 @@ export default function MarketingLayout({ children }: MarketingLayoutProps) {
                 <li>
                   <Link
                     to={createPageUrl("Contact")}
-                    className="text-sm text-gray-300 hover:text-cyan-300 transition-colors font-medium"
+                    className="text-sm font-medium text-gray-300 transition-colors hover:text-cyan-300"
                   >
                     Contact Us
                   </Link>
@@ -178,38 +176,38 @@ export default function MarketingLayout({ children }: MarketingLayoutProps) {
             </div>
 
             <div>
-              <h4 className="font-bold text-base uppercase tracking-wider text-cyan-300 mb-5 text-center border-b border-cyan-500/20 pb-3">
+              <h4 className="mb-5 border-b border-cyan-500/20 pb-3 text-center text-base font-bold uppercase tracking-wider text-cyan-300">
                 Contact
               </h4>
 
               <ul className="space-y-3">
-                <li className="flex items-center gap-3 text-gray-300 group">
-                  <div className="w-9 h-9 rounded-lg bg-white/5 flex items-center justify-center border border-white/10 group-hover:border-cyan-500/50 transition-colors flex-shrink-0">
-                    <Phone className="w-4 h-4 text-cyan-300" />
+                <li className="group flex items-center gap-3 text-gray-300">
+                  <div className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/5 transition-colors group-hover:border-cyan-500/50">
+                    <Phone className="h-4 w-4 text-cyan-300" />
                   </div>
                   <a
                     href="tel:+14156894428"
-                    className="hover:text-cyan-300 transition-colors text-sm font-medium"
+                    className="text-sm font-medium transition-colors hover:text-cyan-300"
                   >
                     (415)-689-4428
                   </a>
                 </li>
 
-                <li className="flex items-center gap-3 text-gray-300 group">
-                  <div className="w-9 h-9 rounded-lg bg-white/5 flex items-center justify-center border border-white/10 group-hover:border-cyan-500/50 transition-colors flex-shrink-0">
-                    <Mail className="w-4 h-4 text-cyan-300" />
+                <li className="group flex items-center gap-3 text-gray-300">
+                  <div className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/5 transition-colors group-hover:border-cyan-500/50">
+                    <Mail className="h-4 w-4 text-cyan-300" />
                   </div>
                   <a
                     href="mailto:amwaldman@sbcglobal.net"
-                    className="hover:text-cyan-300 transition-colors whitespace-nowrap text-sm font-medium"
+                    className="whitespace-nowrap text-sm font-medium transition-colors hover:text-cyan-300"
                   >
                     amwaldman@sbcglobal.net
                   </a>
                 </li>
 
-                <li className="flex items-center gap-3 text-gray-300 group">
-                  <div className="w-9 h-9 rounded-lg bg-white/5 flex items-center justify-center border border-white/10 group-hover:border-cyan-500/50 transition-colors flex-shrink-0">
-                    <MapPin className="w-4 h-4 text-cyan-300" />
+                <li className="group flex items-center gap-3 text-gray-300">
+                  <div className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/5 transition-colors group-hover:border-cyan-500/50">
+                    <MapPin className="h-4 w-4 text-cyan-300" />
                   </div>
                   <span className="text-sm font-medium">
                     470 3rd St.
@@ -222,24 +220,24 @@ export default function MarketingLayout({ children }: MarketingLayoutProps) {
           </div>
 
           <div className="mb-10 max-w-md mx-auto">
-            <p className="text-center text-sm text-gray-400 font-medium mb-3">
+            <p className="mb-3 text-center text-sm font-medium text-gray-400">
               Stay updated with project insights & industry news
             </p>
 
             <form
               onSubmit={(e) => e.preventDefault()}
-              className="flex gap-0 rounded-full overflow-hidden border border-white/10 focus-within:border-cyan-500/50 transition-colors bg-white/5"
+              className="flex overflow-hidden rounded-full border border-white/10 bg-white/5 transition-colors focus-within:border-cyan-500/50"
               data-testid="form-newsletter"
             >
               <input
                 type="email"
                 placeholder="Enter your email"
-                className="flex-1 bg-transparent text-sm text-white placeholder:text-gray-500 px-5 py-3 outline-none font-medium"
+                className="flex-1 bg-transparent px-5 py-3 text-sm font-medium text-white placeholder:text-gray-500 outline-none"
                 data-testid="input-newsletter-email"
               />
               <button
                 type="submit"
-                className="px-5 py-3 text-white transition-all flex items-center gap-2 text-sm font-bold"
+                className="flex items-center gap-2 px-5 py-3 text-sm font-bold text-white"
                 style={{
                   background:
                     "linear-gradient(135deg, var(--pe-cyan), var(--pe-blue-light))",
@@ -247,31 +245,31 @@ export default function MarketingLayout({ children }: MarketingLayoutProps) {
                 data-testid="button-newsletter-subscribe"
               >
                 Subscribe
-                <Send className="w-4 h-4" />
+                <Send className="h-4 w-4" />
               </button>
             </form>
           </div>
 
-          <div className="pt-8 border-t border-white/10">
-            <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-gray-400 font-medium">
+          <div className="border-t border-white/10 pt-8">
+            <div className="flex flex-col items-center justify-between gap-4 text-sm font-medium text-gray-400 md:flex-row">
               <p>&copy; {new Date().getFullYear()} Pacific Engineering. All rights reserved.</p>
 
               <div className="flex items-center gap-6">
-                <a href="#" className="hover:text-cyan-300 transition-colors">
+                <a href="#" className="transition-colors hover:text-cyan-300">
                   Privacy Policy
                 </a>
-                <a href="#" className="hover:text-cyan-300 transition-colors">
+                <a href="#" className="transition-colors hover:text-cyan-300">
                   Terms of Service
                 </a>
                 <a
                   href="https://www.linkedin.com/in/a-mark-waldman-814b119"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-9 h-9 rounded-lg bg-white/5 flex items-center justify-center border border-white/10 hover:border-cyan-500/50 hover:bg-white/10 transition-all"
+                  className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-white/5 transition-all hover:border-cyan-500/50 hover:bg-white/10"
                   aria-label="LinkedIn"
                   data-testid="link-linkedin"
                 >
-                  <Linkedin className="w-4 h-4 text-gray-400 hover:text-cyan-300" />
+                  <Linkedin className="h-4 w-4 text-gray-400 hover:text-cyan-300" />
                 </a>
               </div>
             </div>
